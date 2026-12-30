@@ -37,26 +37,70 @@ i18n
       escapeValue: false, // not needed for React
     },
   })
-  .then((t) => {
+  .then(() => {
     const updateLocale = () => {
       const isChinese = i18n.resolvedLanguage === 'zh';
-      const title = t('app.metaTitle');
-      const description = t('app.description');
+      const locale = isChinese ? 'zh-CN' : 'en';
+      const title = i18n.t('app.metaTitle');
+      const description = i18n.t('app.description');
+      const imageAlt = i18n.t('app.imageAlt');
       const setMetaContent = (selector, content) => {
         document.querySelector(selector)?.setAttribute('content', content);
       };
 
-      document.documentElement.lang = isChinese ? 'zh-CN' : 'en';
+      document.documentElement.lang = locale;
       document.title = title;
       setMetaContent('meta[name="description"]', description);
       setMetaContent('meta[property="og:title"]', title);
       setMetaContent('meta[property="og:description"]', description);
+      setMetaContent('meta[property="og:site_name"]', i18n.t('app.siteName'));
+      setMetaContent('meta[property="og:image:alt"]', imageAlt);
       setMetaContent(
         'meta[property="og:locale"]',
         isChinese ? 'zh_CN' : 'en_US',
       );
       setMetaContent('meta[name="twitter:title"]', title);
       setMetaContent('meta[name="twitter:description"]', description);
+      setMetaContent('meta[name="twitter:image:alt"]', imageAlt);
+      setMetaContent(
+        'meta[name="apple-mobile-web-app-title"]',
+        i18n.t('app.title'),
+      );
+
+      try {
+        localStorage.setItem('locale', locale);
+        const url = new URL(window.location.href);
+        if (url.searchParams.has('lng')) {
+          url.searchParams.set('lng', locale);
+          window.history.replaceState(null, '', url);
+        }
+      } catch (e) {}
+
+      const schemaElement = document.querySelector(
+        'script[type="application/ld+json"]',
+      );
+      try {
+        const schema = JSON.parse(schemaElement.textContent);
+        const graph = schema['@graph'] || [];
+        const gameSchema = graph.find((item) => item['@type'] === 'VideoGame');
+        const faqSchema = graph.find((item) => item['@type'] === 'FAQPage');
+        if (gameSchema) {
+          gameSchema.name = i18n.t('app.title');
+          gameSchema.description = description;
+        }
+        if (faqSchema) {
+          faqSchema.inLanguage = locale;
+          faqSchema.mainEntity = [1, 2, 3, 4].map((number) => ({
+            '@type': 'Question',
+            name: i18n.t(`faq.q${number}`),
+            acceptedAnswer: {
+              '@type': 'Answer',
+              text: i18n.t(`faq.a${number}`),
+            },
+          }));
+        }
+        schemaElement.textContent = JSON.stringify(schema);
+      } catch (e) {}
     };
     i18n.on('languageChanged', updateLocale);
     updateLocale();

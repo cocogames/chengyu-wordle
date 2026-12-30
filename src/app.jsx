@@ -756,19 +756,24 @@ export function App() {
       .forEach((t) => toast.dismiss(t.id));
   }, [toasts]);
 
-  const gamesPlayedCount = useMemo(() => {
-    // Only count games played if info modal is open
-    if (!showInfoModal) return;
+  const gameStats = useMemo(() => {
+    const stats = { played: 0, won: 0, lost: 0 };
+    // Refresh statistics only when the help dialog is opened.
+    if (!showInfoModal) return stats;
     try {
-      const keys = Object.keys(localStorage).filter((k) => {
-        const isPrefixed = k.startsWith(KEY_PREFIX);
-        if (!isPrefixed) return false;
-        const gameID = k.slice(KEY_PREFIX.length);
-        return isPrefixed && GAMES.find((g) => g.id === gameID);
+      Object.keys(localStorage).forEach((key) => {
+        if (!key.startsWith(KEY_PREFIX)) return;
+        const gameID = key.slice(KEY_PREFIX.length);
+        if (!GAMES.find((g) => g.id === gameID)) return;
+        stats.played++;
+        const game = JSON.parse(localStorage.getItem(key));
+        if (game?.gameState === 'won') stats.won++;
+        if (game?.gameState === 'lost') stats.lost++;
       });
-      return keys.length;
     } catch (e) {}
+    return stats;
   }, [showInfoModal]);
+  const gamesPlayedCount = gameStats.played;
 
   useEffect(() => {
     if (!gamesPlayedCount || gamesPlayedCount < 10) return;
@@ -783,7 +788,7 @@ export function App() {
 
   const GamesCount = useCallback(
     () => (
-      <b>
+      <>
         {gamesPlayedCount}
         {gamesPlayedCount >= MAX_GAMES_BEFORE_SHOW_DASHBOARD && (
           <>
@@ -801,55 +806,123 @@ export function App() {
             </a>
           </>
         )}
-      </b>
+      </>
     ),
     [gamesPlayedCount],
   );
 
   return (
     <>
-      <header>
+      <header class="site-header">
         <nav class="inner" aria-label={t('game.navigation')}>
-          <button
-            ref={infoTriggerRef}
-            type="button"
-            aria-label={t('game.openHelp')}
-            aria-controls="info-modal"
-            aria-expanded={infoModalOpen}
-            aria-haspopup="dialog"
-            onClick={() => {
-              setShowInfoModal(true);
-            }}
-          >
-            <InfoIcon width="16" height="16" aria-hidden="true" />
-          </button>
           <div class="brand">
-            <h1>{t('app.title')}</h1>
-            <CurrentPlaying />
+            <span class="brand-mark" aria-hidden="true">谜</span>
+            <div class="brand-copy">
+              <h1>{t('app.title')}</h1>
+              <span>{t('app.workbench')}</span>
+              <CurrentPlaying />
+            </div>
           </div>
-          <button
-            ref={gameTriggerRef}
-            type="button"
-            aria-label={gameState ? t('common.play') : t('game.openMenu')}
-            aria-controls="modal"
-            aria-expanded={!!showModal}
-            aria-haspopup="dialog"
-            onClick={() => {
-              setShowModal(gameState || 'play');
-            }}
-          >
-            {gameState ? (
-              t('common.play')
-            ) : (
-              <KebabIcon width="16" height="16" aria-hidden="true" />
-            )}
-          </button>
+          <div class="header-actions">
+            <div
+              class="locale-selector"
+              role="group"
+              aria-label={t('settings.language')}
+            >
+              <a
+                href="./?lng=en"
+                hreflang="en"
+                lang="en"
+                rel={i18n.resolvedLanguage === 'en' ? undefined : 'alternate'}
+                aria-current={i18n.resolvedLanguage === 'en' ? 'page' : undefined}
+                class={`${i18n.resolvedLanguage === 'en' ? 'selected' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  i18n.changeLanguage('en');
+                }}
+              >
+                EN
+              </a>
+              <a
+                href="./?lng=zh-CN"
+                hreflang="zh-CN"
+                lang="zh-CN"
+                rel={i18n.resolvedLanguage === 'zh' ? undefined : 'alternate'}
+                aria-current={i18n.resolvedLanguage === 'zh' ? 'page' : undefined}
+                class={`${i18n.resolvedLanguage === 'zh' ? 'selected' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  i18n.changeLanguage('zh-CN');
+                }}
+              >
+                中文
+              </a>
+            </div>
+            <button
+              ref={infoTriggerRef}
+              class="header-action"
+              type="button"
+              aria-label={t('game.openHelp')}
+              aria-controls="info-modal"
+              aria-expanded={infoModalOpen}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setShowInfoModal(true);
+              }}
+            >
+              <InfoIcon width="18" height="18" aria-hidden="true" />
+              <span class="action-label">{t('common.help')}</span>
+            </button>
+            <button
+              ref={gameTriggerRef}
+              class="header-action"
+              type="button"
+              aria-label={gameState ? t('common.play') : t('game.openMenu')}
+              aria-controls="modal"
+              aria-expanded={!!showModal}
+              aria-haspopup="dialog"
+              onClick={() => {
+                setShowModal(gameState || 'play');
+              }}
+            >
+              {gameState ? (
+                <PlayIcon width="18" height="18" aria-hidden="true" />
+              ) : (
+                <KebabIcon width="18" height="18" aria-hidden="true" />
+              )}
+              <span class="action-label">
+                {gameState ? t('common.play') : t('common.choose')}
+              </span>
+            </button>
+          </div>
         </nav>
       </header>
       <main id="game-main" aria-labelledby="game-heading">
-        <h2 id="game-heading" class="sr-only">
-          {t('game.heading')}
-        </h2>
+        <div class="workspace">
+          <div class="workspace-heading">
+            <div>
+              <p class="workspace-context">{t('game.currentPuzzle')}</p>
+              <h2 id="game-heading">{t('game.heading')}</h2>
+            </div>
+            <div class="workspace-status">
+              <span class="attempt-status">
+                {gameState
+                  ? t('game.completed')
+                  : t('game.attemptProgress', {
+                      number: currentStep + 1,
+                      total: MAX_STEPS,
+                    })}
+              </span>
+              {HARD_MODE && (
+                <span class="mode-badge">{t('ui.hardMode')}</span>
+              )}
+              <label class="puzzle-id">
+                <span>{t('ui.idiomId')}</span>
+                <CodeInput code={currentGame.id} url={permalink} />
+              </label>
+            </div>
+          </div>
+          <div class="play-layout">
         <section
           id="board"
           aria-label={t('game.board')}
@@ -949,6 +1022,33 @@ export function App() {
             </div>
           </div>
         </section>
+          </div>
+        </div>
+        <p class="save-note">{t('ui.localProgress')}</p>
+        <div class="learn-layout">
+          <section class="quick-guide" aria-labelledby="guide-heading">
+            <h2 id="guide-heading">{t('guide.heading')}</h2>
+            <ol class="guide-steps">
+              {[1, 2, 3].map((number) => (
+                <li key={number}>
+                  <h3>{t(`guide.step${number}Title`)}</h3>
+                  <p>{t(`guide.step${number}Body`)}</p>
+                </li>
+              ))}
+            </ol>
+          </section>
+          <section id="faq" class="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">{t('faq.heading')}</h2>
+            <div class="faq-list">
+              {[1, 2, 3, 4].map((number) => (
+                <article class="faq-item" key={number}>
+                  <h3>{t(`faq.q${number}`)}</h3>
+                  <p>{t(`faq.a${number}`)}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        </div>
       </main>
       <div
         ref={gameDialogRef}
@@ -965,22 +1065,25 @@ export function App() {
           if (e.target === e.currentTarget) setShowModal(null);
         }}
       >
-        <CloseIcon
-          height="24"
-          width="24"
-          class="close"
-          label={t('game.closeDialog')}
-          onClick={() => {
-            setShowModal(null);
-          }}
-        />
         <div class="content" tabIndex={-1}>
+          <CloseIcon
+            height="24"
+            width="24"
+            class="close"
+            label={t('game.closeDialog')}
+            onClick={() => {
+              setShowModal(null);
+            }}
+          />
           <h2 id="game-dialog-title">
+            <span class="dialog-symbol" aria-hidden="true">
+              {showModal === 'won' ? '🎉' : showModal === 'lost' ? '答' : '谜'}
+            </span>
             {showModal === 'won'
-              ? '🎉🎉🎉'
+              ? t('game.wonTitle')
               : showModal === 'lost'
-              ? '😭😭😭'
-              : '🐯🐯🐯'}
+              ? t('game.lostTitle')
+              : t('game.menuTitle')}
           </h2>
           {showModal === 'play' && (
             <p class="block">
@@ -1017,7 +1120,24 @@ export function App() {
               </p>
               <p class="block warning">{t('ui.avoidSpoilers')}</p>
               <div class="block">
-                <div>
+                <div class="share-actions">
+                  <button
+                    id="share"
+                    type="button"
+                    onClick={() => {
+                      copy(shareText, () => {
+                        alert(t('ui.copiedResults'));
+                      });
+                      fireEvent('Click: Share', {
+                        props: {
+                          type: 'result',
+                        },
+                      });
+                    }}
+                  >
+                    <ShareIcon width="16" height="16" aria-hidden="true" />
+                    {t('common.share')}
+                  </button>
                   <ShareImageButton
                     id={currentGame.id}
                     header={t('app.title')}
@@ -1143,7 +1263,7 @@ export function App() {
                       setShowModal(null);
                       fireEvent('Game load: Idiom ID');
                     } else {
-                      alert('Invalid idiom ID');
+                      alert(t('ui.invalidIdiomId'));
                     }
                   }
                 }}
@@ -1166,114 +1286,130 @@ export function App() {
           if (e.key === 'Escape' && skipFirstTime) setShowInfoModal(false);
         }}
       >
-        {skipFirstTime && (
-          <CloseIcon
-            height="32"
-            width="32"
-            class="close"
-            label={t('game.closeDialog')}
-            onClick={() => {
-              setShowInfoModal(false);
-            }}
-          />
-        )}
         <div class="content" tabIndex={-1}>
-          {prefersColorSchemeSupported && (
-            <p class="color-scheme-selector">
-              <button
-                type="button"
-                class={colorScheme === 'dark' ? 'active' : ''}
-                onClick={() => {
-                  LS.setItem(`${KEY_PREFIX}colorScheme`, 'dark');
-                  setColorScheme('dark');
-                }}
-              >
-                🌑
-              </button>{' '}
-              <button
-                type="button"
-                class={colorScheme === 'auto' ? 'active' : ''}
-                onClick={() => {
-                  LS.removeItem(`${KEY_PREFIX}colorScheme`);
-                  setColorScheme('auto');
-                }}
-              >
-                🌓
-              </button>{' '}
-              <button
-                type="button"
-                class={colorScheme === 'light' ? 'active' : ''}
-                onClick={() => {
-                  LS.setItem(`${KEY_PREFIX}colorScheme`, 'light');
-                  setColorScheme('light');
-                }}
-              >
-                🌕
-              </button>
-            </p>
-          )}{' '}
-          <p class="locale-selector">
-            🌐{' '}
-            <a
-              href="./?lng=en"
-              hreflang="en"
-              rel={i18n.resolvedLanguage === 'en' ? undefined : 'alternate'}
-              class={`${i18n.resolvedLanguage === 'en' ? 'selected' : ''}`}
-              onClick={(e) => {
-                e.preventDefault();
-                i18n.changeLanguage('en');
+          {skipFirstTime && (
+            <CloseIcon
+              height="24"
+              width="24"
+              class="close"
+              label={t('game.closeDialog')}
+              onClick={() => {
+                setShowInfoModal(false);
               }}
-            >
-              English
-            </a>{' '}
-            &#8901;{' '}
-            <a
-              href="./?lng=zh-CN"
-              hreflang="zh-CN"
-              rel={i18n.resolvedLanguage === 'zh' ? undefined : 'alternate'}
-              class={`${i18n.resolvedLanguage === 'zh' ? 'selected' : ''}`}
-              onClick={(e) => {
-                e.preventDefault();
-                i18n.changeLanguage('zh-CN');
-              }}
-            >
-              中文
-            </a>
-          </p>
-          {skipFirstTime && gamesPlayedCount > 0 && (
-            <div id="stats">
-              <p>
-                <Trans i18nKey="ui.gamesPlayed" components={[<GamesCount />]} />
-              </p>
-              <div id="config">
-                <p>
-                  <label>
-                    {t('ui.hardMode')}
-                    <Switch
-                      defaultChecked={HARD_MODE}
-                      onChange={(checked) => {
-                        LS.setItem(
-                          `${KEY_PREFIX}hardMode`,
-                          checked ? 'true' : 'false',
-                        );
-                        setTimeout(() => {
-                          location.reload();
-                        }, 310); // Wait for Switch to animate
-                      }}
-                    />
-                  </label>
-                </p>
-                <p>
-                  <label>
-                    {t('ui.soundEffects')}
-                    <VolumeSlider class="config-slider" />
-                  </label>
-                </p>
-              </div>
-            </div>
+            />
           )}
           <h2 id="info-dialog-title">{t('howToPlay.heading')}</h2>
-          <p>{t('howToPlay.how1')}</p>
+          <p class="modal-intro">{t('howToPlay.how1')}</p>
+          {!skipFirstTime && (
+            <p class="welcome-action">
+              <button
+                type="button"
+                class="large"
+                onClick={() => {
+                  setShowInfoModal(false);
+                  LS.setItem(KEY_PREFIX + 'skipFirstTime', 1);
+                  setSkipFirstTime(true);
+                }}
+              >
+                <PlayIcon width="20" height="20" aria-hidden="true" />
+                {t('ui.startPlay')}
+              </button>
+            </p>
+          )}
+          {skipFirstTime && gamesPlayedCount > 0 && (
+            <section class="stats-panel" aria-labelledby="stats-heading">
+              <h3 id="stats-heading">{t('stats.heading')}</h3>
+              <div class="stats-grid">
+                <div>
+                  <strong><GamesCount /></strong>
+                  <span>{t('stats.played')}</span>
+                </div>
+                <div>
+                  <strong>{gameStats.won}</strong>
+                  <span>{t('stats.won')}</span>
+                </div>
+                <div>
+                  <strong>{gameStats.lost}</strong>
+                  <span>{t('stats.lost')}</span>
+                </div>
+              </div>
+            </section>
+          )}
+          {skipFirstTime && (
+            <section class="settings-panel" aria-labelledby="settings-heading">
+              <h3 id="settings-heading">{t('settings.heading')}</h3>
+              {prefersColorSchemeSupported && (
+                <div class="setting-row">
+                  <span>{t('settings.appearance')}</span>
+                  <div
+                    class="color-scheme-selector"
+                    role="group"
+                    aria-label={t('settings.appearance')}
+                  >
+                    <button
+                      type="button"
+                      aria-pressed={colorScheme === 'light'}
+                      class={colorScheme === 'light' ? 'active' : ''}
+                      onClick={() => {
+                        LS.setItem(`${KEY_PREFIX}colorScheme`, 'light');
+                        setColorScheme('light');
+                      }}
+                    >
+                      {t('settings.light')}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={colorScheme === 'auto'}
+                      class={colorScheme === 'auto' ? 'active' : ''}
+                      onClick={() => {
+                        LS.removeItem(`${KEY_PREFIX}colorScheme`);
+                        setColorScheme('auto');
+                      }}
+                    >
+                      {t('settings.auto')}
+                    </button>
+                    <button
+                      type="button"
+                      aria-pressed={colorScheme === 'dark'}
+                      class={colorScheme === 'dark' ? 'active' : ''}
+                      onClick={() => {
+                        LS.setItem(`${KEY_PREFIX}colorScheme`, 'dark');
+                        setColorScheme('dark');
+                      }}
+                    >
+                      {t('settings.dark')}
+                    </button>
+                  </div>
+                </div>
+              )}
+              <div class="setting-row setting-stack-mobile">
+                <label for="hard-mode-switch">
+                  <span>{t('ui.hardMode')}</span>
+                  <small>{t('settings.hardModeDescription')}</small>
+                </label>
+                <Switch
+                  id="hard-mode-switch"
+                  aria-label={t('ui.hardMode')}
+                  defaultChecked={HARD_MODE}
+                  onChange={(checked) => {
+                    LS.setItem(
+                      `${KEY_PREFIX}hardMode`,
+                      checked ? 'true' : 'false',
+                    );
+                    setTimeout(() => {
+                      location.reload();
+                    }, 310); // Wait for Switch to animate
+                  }}
+                />
+              </div>
+              <div class="setting-row">
+                <label>
+                  <span>{t('ui.soundEffects')}</span>
+                  <VolumeSlider class="config-slider" />
+                </label>
+              </div>
+            </section>
+          )}
           <p>{t('howToPlay.how2')}</p>
           <p>{t('howToPlay.how3')}</p>
           <div class="example-idiom">
@@ -1295,16 +1431,7 @@ export function App() {
           </div>
           <p>{t('howToPlay.spotAbsent')}</p>
           <p>{t('howToPlay.how4')}</p>
-          <section id="faq" class="faq" aria-labelledby="faq-heading">
-            <h2 id="faq-heading">{t('faq.heading')}</h2>
-            {[1, 2, 3, 4].map((number) => (
-              <article class="faq-item" key={number}>
-                <h3>{t(`faq.q${number}`)}</h3>
-                <p>{t(`faq.a${number}`)}</p>
-              </article>
-            ))}
-          </section>
-          {skipFirstTime ? (
+          {skipFirstTime && (
             <>
               <h2>{t('about.heading')}</h2>
               <p>
@@ -1379,7 +1506,7 @@ export function App() {
                   {t('debugging.heading')} ({__COMMIT_HASH__})
                 </summary>
                 <div>
-                  Game data:{' '}
+                  {t('debugging.gameData')}:{' '}
                   <button
                     type="button"
                     onClick={() => {
@@ -1409,7 +1536,7 @@ export function App() {
                       $a.remove();
                     }}
                   >
-                    Export
+                    {t('debugging.export')}
                   </button>{' '}
                   <label class="input-file-button">
                     <input
@@ -1417,7 +1544,7 @@ export function App() {
                       accept=".json"
                       onChange={(event) => {
                         if (window.FileReader) {
-                          if (confirm('Are you sure you want to import?')) {
+                          if (confirm(t('debugging.confirmImport'))) {
                             try {
                               const fileList = event.target.files;
                               const file = fileList[0];
@@ -1427,23 +1554,21 @@ export function App() {
                                   e.target.result,
                                 ).data;
                                 const overrides = confirm(
-                                  'If there are conflicting games data, override them? (Cancel to keep them)',
+                                  t('debugging.confirmOverride'),
                                 );
                                 importGameData(gameData, overrides);
                               });
                               reader.readAsText(file);
                             } catch (e) {
-                              alert('Unable to import.');
+                              alert(t('debugging.importFailed'));
                             }
                           }
                         } else {
-                          alert(
-                            'Import feature is not supported by the current browser.',
-                          );
+                          alert(t('debugging.importUnsupported'));
                         }
                       }}
                     />
-                    <button type="button">Import</button>
+                    <button type="button">{t('debugging.import')}</button>
                   </label>
                 </div>
                 <button
@@ -1471,20 +1596,6 @@ export function App() {
                 </button>
               </details>
             </>
-          ) : (
-            <p>
-              <button
-                type="button"
-                class="large"
-                onClick={() => {
-                  setShowInfoModal(false);
-                  LS.setItem(KEY_PREFIX + 'skipFirstTime', 1);
-                  setSkipFirstTime(true);
-                }}
-              >
-                <PlayIcon width="20" height="20" /> {t('ui.startPlay')}
-              </button>
-            </p>
           )}
         </div>
       </div>

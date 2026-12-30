@@ -13,6 +13,8 @@ export default ({ code, url }) => {
         readOnly
         value={code}
         class="idiom-code"
+        aria-label={t('ui.copyURL')}
+        title={t('ui.copyURL')}
         onClick={(e) => {
           e.target.focus();
           e.target.select();

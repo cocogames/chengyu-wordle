@@ -6,16 +6,20 @@
   },
   "app": {
     "description": "免费在线玩成语 Wordle：用 6 次机会猜出四字成语，根据绿色、橙色和灰色提示调整答案。每天一题，也可随机挑战或通过成语 ID 游玩其他谜题。",
+    "imageAlt": "成语 Wordle 四字成语猜词游戏棋盘",
     "metaTitle": "成语 Wordle｜每日猜四字成语，6 次挑战",
-    "title": "成语 Wordle"
+    "siteName": "烙馍网成语 Wordle",
+    "title": "成语 Wordle",
+    "workbench": "字谜工作台"
   },
   "common": {
     "choose": "选择谜题",
-    "enter": "Enter",
-    "image": "图片",
-    "play": "玩",
+    "enter": "提交",
+    "help": "玩法与设置",
+    "image": "下载图片",
+    "play": "继续游戏",
     "random": "随机挑战",
-    "share": "分享",
+    "share": "复制结果",
     "tweet": "分享到 Twitter"
   },
   "dashboard": {
@@ -26,16 +30,23 @@
   },
   "debugging": {
     "clearDB": "清除游戏记录",
-    "confirmClearDB": "确定要清除本机保存的游戏记录吗？",
-    "confirmResetGame": "确定要重置当前谜题吗？",
-    "heading": "调试",
-    "resetGame": "重置当前成语谜题"
+    "confirmClearDB": "确定要清除本浏览器保存的全部游戏记录吗？此操作无法撤销。",
+    "confirmImport": "确定要从此文件导入游戏数据吗？",
+    "confirmOverride": "如果导入的谜题与现有记录冲突，要覆盖现有记录吗？选择“取消”可保留现有记录。",
+    "confirmResetGame": "确定要重置当前谜题并删除已保存的进度吗？",
+    "export": "导出",
+    "gameData": "游戏数据",
+    "heading": "数据与调试",
+    "import": "导入",
+    "importFailed": "无法导入此文件，请选择有效的成语 Wordle JSON 备份。",
+    "importUnsupported": "当前浏览器不支持导入文件。",
+    "resetGame": "重置当前谜题"
   },
   "faq": {
     "a1": "每局要猜一个四字成语，共有 6 次机会。点击屏幕键盘，或使用实体键盘输入拼音首字母来选择汉字，凑齐四字后按 Enter 提交；每次猜测都必须是词库中的有效成语。",
     "a2": "绿色表示汉字及位置都正确，橙色表示答案包含该汉字但位置不正确，灰色表示答案不包含该汉字。",
-    "a3": "每日谜题每天更新。打开游戏菜单后，可以随机挑战其他谜题，也可以输入有效的成语 ID 或分享链接，打开指定题目。",
-    "a4": "游戏进度、统计和偏好设置保存在当前浏览器的 localStorage 中。清除浏览器数据，或在帮助面板的调试区域清除记录，会删除本机保存的数据。",
+    "a3": "每日谜题每天更新。打开谜题菜单后，可以随机挑战其他题目，也可以输入有效的成语 ID 或分享链接，打开指定谜题。",
+    "a4": "游戏进度、统计和偏好设置仅保存在当前浏览器的 localStorage 中。清除浏览器数据，或在“数据与调试”中选择“清除游戏记录”，会删除本机保存的数据。",
     "heading": "常见问题",
     "q1": "成语 Wordle 怎么玩？",
     "q2": "绿色、橙色和灰色分别代表什么？",
@@ -52,18 +63,33 @@
   },
   "game": {
     "attempt": "第 {{number}} 次猜测",
+    "attemptProgress": "第 {{number}} / {{total}} 次",
     "backspace": "删除上一个汉字",
     "board": "成语猜测棋盘，共 6 行，每行 4 个字",
     "closeDialog": "关闭对话框",
-    "heading": "成语猜词游戏",
+    "completed": "本局已完成",
+    "currentPuzzle": "当前谜题",
+    "heading": "四字成语，六次推理。",
     "keyboard": "汉字键盘",
+    "lostTitle": "本局答案",
+    "menuTitle": "选择下一局",
     "navigation": "游戏导航",
     "openHelp": "打开玩法说明与设置",
-    "openMenu": "打开游戏菜单"
+    "openMenu": "打开谜题菜单",
+    "wonTitle": "猜对了！"
   },
   "glossary": {
     "baidu": "百度汉语",
     "zdic": "汉典"
+  },
+  "guide": {
+    "heading": "三步上手",
+    "step1Body": "点击候选汉字，或用实体键盘输入拼音首字母，填满四个格子。",
+    "step1Title": "选出四字",
+    "step2Body": "提交词库中的有效四字成语，完整填写后才能查看提示。",
+    "step2Title": "提交成语",
+    "step3Body": "绿色代表字和位置都正确，橙色代表位置不对，灰色代表答案不含此字。",
+    "step3Title": "读懂颜色"
   },
   "hints": {
     "abbreviatedPinyin": "✨ 拼音首字母：{{pinyinHint}}",
@@ -73,28 +99,46 @@
   "howToPlay": {
     "heading": "玩法说明",
     "how1": "在 6 次尝试内猜出一个四字成语。",
-    "how2": "点击屏幕键盘，或使用实体键盘输入拼音首字母来选择汉字。每次猜测必须是词库中的有效四字成语，按 Enter 提交。",
-    "how3": "提交后，格子颜色会提示你的猜测与答案的接近程度。",
+    "how2": "点击屏幕键盘，或使用实体键盘输入拼音首字母来选择汉字。凑齐四字后按 Enter，提交词库中的有效成语。",
+    "how3": "每次提交后，格子颜色会提示你的猜测与答案的接近程度。",
     "how4": "每日谜题每天更新，也可以随机挑战或通过成语 ID 游玩其他谜题。",
     "spotAbsent": "灰色：答案不包含这个汉字。",
     "spotCorrect": "绿色：汉字和位置都正确。",
     "spotPresent": "橙色：答案包含这个汉字，但位置不正确。"
   },
+  "settings": {
+    "appearance": "外观",
+    "auto": "跟随系统",
+    "dark": "深色",
+    "hardModeDescription": "40 个候选汉字，不提供提示",
+    "heading": "偏好设置",
+    "language": "界面语言",
+    "light": "浅色"
+  },
+  "stats": {
+    "heading": "本机统计",
+    "lost": "失败",
+    "played": "已玩",
+    "won": "获胜"
+  },
   "ui": {
-    "avoidSpoilers": "分享结果时请勿透露答案，以免剧透！",
-    "confirmRandom": "确定要开始新的随机谜题吗？",
+    "avoidSpoilers": "分享色块，不晒答案，把解谜的乐趣留给其他人。",
+    "confirmRandom": "确定要开始新的随机谜题吗？当前谜题的进度仍会保留。",
     "copiedResults": "结果已复制到剪贴板",
-    "copiedURL": "链接已复制到剪贴板",
+    "copiedURL": "谜题链接已复制到剪贴板",
+    "copyURL": "复制谜题链接",
     "countdownNow": "现在！",
     "countPlaying": "{{count}} 人正在玩",
-    "easyEnableHardMode": "觉得太容易？点击 ⓘ 开启“困难模式 🔥”！",
+    "easyEnableHardMode": "想要更大的挑战？可在“玩法与设置”中开启困难模式。",
     "gamesPlayed": "📊 玩过的游戏：<0/>",
-    "hardMode": "困难模式 🔥",
-    "hint": "需要提示",
-    "idiomId": "成语 ID：",
-    "nextIdiom": "下一个成语：<0/>",
+    "hardMode": "困难模式",
+    "hint": "给我一点提示",
+    "idiomId": "谜题 ID",
+    "invalidIdiomId": "找不到这个谜题 ID 或分享链接，请检查后重试。",
+    "localProgress": "进度和偏好设置仅保存在当前浏览器。",
+    "nextIdiom": "下一个谜题：<0/>",
     "playTodayGame": "玩今日谜题",
-    "promptIdiom": "输入成语 ID 或分享链接：",
+    "promptIdiom": "输入谜题 ID 或分享链接：",
     "soundEffects": "音效",
     "startPlay": "开始游戏"
   }

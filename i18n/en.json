@@ -6,17 +6,21 @@
   },
   "app": {
     "description": "Play Chengyu Wordle online: guess a four-character Chinese idiom in 6 tries using green, orange, and gray clues. Play the daily puzzle, a random game, or a puzzle selected by idiom ID.",
+    "imageAlt": "Chengyu Wordle four-character Chinese idiom game board",
     "metaTitle": "Chengyu Wordle | Guess a Chinese idiom in 6 tries",
-    "title": "Chengyu Wordle"
+    "siteName": "Luomor Chengyu Wordle",
+    "title": "Chengyu Wordle",
+    "workbench": "Idiom workbench"
   },
   "common": {
     "choose": "Choose puzzle",
     "enter": "Enter",
-    "image": "Image",
+    "help": "Help & settings",
+    "image": "Download image",
     "play": "Play",
-    "random": "Random",
-    "share": "Share",
-    "tweet": "Tweet"
+    "random": "Random puzzle",
+    "share": "Copy result",
+    "tweet": "Share on Twitter"
   },
   "dashboard": {
     "heading": "Congratulations, you've played {{gamesCount}}+ games!",
@@ -26,16 +30,23 @@
   },
   "debugging": {
     "clearDB": "Clear game records",
-    "confirmClearDB": "Clear the game records saved in this browser?",
-    "confirmResetGame": "Reset the current puzzle?",
-    "heading": "Debugging",
-    "resetGame": "Reset current idiom game"
+    "confirmClearDB": "Clear all game records saved in this browser? This cannot be undone.",
+    "confirmImport": "Import game data from this file?",
+    "confirmOverride": "If imported puzzles conflict with existing records, replace the existing records? Choose Cancel to keep them.",
+    "confirmResetGame": "Reset the current puzzle and remove its saved progress?",
+    "export": "Export",
+    "gameData": "Game data",
+    "heading": "Data & debugging",
+    "import": "Import",
+    "importFailed": "This file could not be imported. Choose a valid Chengyu Wordle JSON backup.",
+    "importUnsupported": "This browser does not support importing files.",
+    "resetGame": "Reset current puzzle"
   },
   "faq": {
-    "a1": "Each game asks you to guess one four-character Chinese idiom in 6 tries. Select characters on the on-screen keyboard, or use a physical keyboard to type pinyin initials. Press Enter to submit a complete guess; every guess must be a valid idiom from the game's word list.",
+    "a1": "Each puzzle asks you to guess one four-character Chinese idiom in 6 tries. Select characters on the on-screen keyboard, or use a physical keyboard to type pinyin initials. Press Enter to submit a complete guess; every guess must be a valid idiom from the game's word list.",
     "a2": "Green means the character and its position are correct. Orange means the answer contains the character in a different position. Gray means the answer does not contain the character.",
-    "a3": "The daily puzzle changes every day. You can also open the game menu to start a random puzzle, or enter a valid idiom ID or shared link to open a specific puzzle.",
-    "a4": "Game progress, statistics, and preferences are stored in this browser's localStorage. Clearing browser data or clearing records in the help panel's debugging section removes the data saved on this device.",
+    "a3": "The daily puzzle changes every day. Open the puzzle menu to start a random game, or enter a valid idiom ID or shared link to open a specific puzzle.",
+    "a4": "Game progress, statistics, and preferences are stored only in this browser's localStorage. Clearing browser data or using Clear game records in Data & debugging removes the data saved on this device.",
     "heading": "Frequently asked questions",
     "q1": "How do I play Chengyu Wordle?",
     "q2": "What do green, orange, and gray mean?",
@@ -47,23 +58,38 @@
     "githubIssues": "<0>GitHub Issues</0> (for bugs)",
     "heading": "Feedback",
     "telegram": "@yiluxiangbeigp on Telegram",
-    "telegramGroup": "Telegram Group",
+    "telegramGroup": "Telegram group",
     "twitter": "@hunterlre on Twitter"
   },
   "game": {
     "attempt": "Guess {{number}} of 6",
+    "attemptProgress": "Guess {{number}} of {{total}}",
     "backspace": "Delete the previous character",
     "board": "Idiom guessing board with 6 rows of 4 characters",
     "closeDialog": "Close dialog",
-    "heading": "Chinese idiom guessing game",
+    "completed": "Puzzle complete",
+    "currentPuzzle": "Current puzzle",
+    "heading": "Four characters. Six thoughtful guesses.",
     "keyboard": "Chinese character keyboard",
+    "lostTitle": "Here is the answer",
+    "menuTitle": "Choose your next puzzle",
     "navigation": "Game navigation",
     "openHelp": "Open instructions and settings",
-    "openMenu": "Open game menu"
+    "openMenu": "Open puzzle menu",
+    "wonTitle": "You solved it!"
   },
   "glossary": {
     "baidu": "Baidu",
     "zdic": "ZDIC"
+  },
+  "guide": {
+    "heading": "Start in three steps",
+    "step1Body": "Use the character keys or type pinyin initials on your keyboard to fill all four tiles.",
+    "step1Title": "Choose four characters",
+    "step2Body": "Submit a valid four-character idiom. A complete guess is checked against the game's word list.",
+    "step2Title": "Submit an idiom",
+    "step3Body": "Green confirms the character and position, orange marks a different position, and gray rules a character out.",
+    "step3Title": "Read the colors"
   },
   "hints": {
     "abbreviatedPinyin": "✨ Abbreviated pinyin: {{pinyinHint}}",
@@ -72,30 +98,48 @@
   },
   "howToPlay": {
     "heading": "How to play",
-    "how1": "Guess the four-character Chinese idiom in 6 tries.",
-    "how2": "Select characters on the on-screen keyboard, or use a physical keyboard to type pinyin initials. Every guess must be a valid four-character idiom from the game's word list. Press Enter to submit.",
-    "how3": "After each guess, the tile colors show how close your guess was to the answer.",
+    "how1": "Guess one four-character Chinese idiom in 6 tries.",
+    "how2": "Select characters on the on-screen keyboard, or use a physical keyboard to type pinyin initials. Press Enter to submit a valid four-character idiom.",
+    "how3": "After each guess, the tile colors show how close your answer was.",
     "how4": "The daily puzzle changes every day. You can also play a random puzzle or choose one by idiom ID.",
     "spotAbsent": "Gray: the answer does not contain this character.",
     "spotCorrect": "Green: the character and its position are correct.",
     "spotPresent": "Orange: the answer contains this character in a different position."
   },
+  "settings": {
+    "appearance": "Appearance",
+    "auto": "System",
+    "dark": "Dark",
+    "hardModeDescription": "40 character keys and no hints",
+    "heading": "Preferences",
+    "language": "Interface language",
+    "light": "Light"
+  },
+  "stats": {
+    "heading": "On this device",
+    "lost": "Lost",
+    "played": "Played",
+    "won": "Won"
+  },
   "ui": {
-    "avoidSpoilers": "Please don't share answers to avoid spoilers!",
-    "confirmRandom": "Are you sure you want to start a new random game?",
-    "copiedResults": "Copied results to clipboard",
-    "copiedURL": "Copied URL to clipboard",
+    "avoidSpoilers": "Share the pattern, not the answer—please avoid spoilers.",
+    "confirmRandom": "Start a new random puzzle? Your current puzzle progress will remain saved.",
+    "copiedResults": "Result copied to clipboard",
+    "copiedURL": "Puzzle link copied to clipboard",
+    "copyURL": "Copy puzzle link",
     "countdownNow": "Now!",
     "countPlaying": "{{count}} playing",
-    "easyEnableHardMode": "Too easy? Tap ⓘ to enable \"Hard mode 🔥\"!",
+    "easyEnableHardMode": "Want a bigger challenge? Enable Hard mode in Help & settings.",
     "gamesPlayed": "📊 Games played: <0/>",
-    "hardMode": "Hard mode 🔥",
-    "hint": "I need a hint",
-    "idiomId": "Idiom ID:",
-    "nextIdiom": "Next Idiom: <0/>",
-    "playTodayGame": "Play today's game!",
-    "promptIdiom": "Enter idiom ID or shared URL:",
+    "hardMode": "Hard mode",
+    "hint": "Give me a hint",
+    "idiomId": "Puzzle ID",
+    "invalidIdiomId": "That puzzle ID or shared link is not valid. Check it and try again.",
+    "localProgress": "Progress and preferences are saved only in this browser.",
+    "nextIdiom": "Next puzzle: <0/>",
+    "playTodayGame": "Play today's puzzle",
+    "promptIdiom": "Enter a puzzle ID or shared URL:",
     "soundEffects": "Sound effects",
-    "startPlay": "Let's play!"
+    "startPlay": "Let's Play!"
   }
 }
