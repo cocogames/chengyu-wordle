@@ -127,6 +127,7 @@
     "copiedResults": "Result copied to clipboard",
     "copiedURL": "Puzzle link copied to clipboard",
     "copyURL": "Copy puzzle link",
+    "dictionaryLoadFailed": "The word list could not be loaded. Check your connection and try again.",
     "countdownNow": "Now!",
     "countPlaying": "{{count}} playing",
     "easyEnableHardMode": "Want a bigger challenge? Enable Hard mode in Help & settings.",

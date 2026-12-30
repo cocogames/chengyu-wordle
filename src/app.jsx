@@ -14,8 +14,7 @@ import Switch from 'rc-switch';
 import { Toaster, toast, useToasterStore } from 'react-hot-toast';
 import { Trans, useTranslation } from 'react-i18next';
 
-import idiomsTxt from '../game-data/all-idioms.txt?raw';
-import gameIdioms from '../game-data/game-idioms.csv';
+import gameIdiomsCsv from '../game-data/game-idioms.csv?raw';
 
 import keypressDeleteMp3 from '../sounds/keypress-delete.mp3';
 import keypressReturnMp3 from '../sounds/keypress-return.mp3';
@@ -59,11 +58,30 @@ if (HARD_MODE) {
   fireEvent('Hard mode');
 }
 
-const ALL_IDIOMS = idiomsTxt.split('\n');
-const GAMES = gameIdioms.slice(1).map((row) => ({
-  id: row[0],
-  idiom: row[1],
-}));
+let allIdiomsPromise;
+const loadAllIdioms = () => {
+  if (!allIdiomsPromise) {
+    allIdiomsPromise = import('../game-data/all-idioms.txt?raw')
+      .then(({ default: idiomsTxt }) => new Set(idiomsTxt.split(/\r?\n/)))
+      .catch((error) => {
+        allIdiomsPromise = undefined;
+        throw error;
+      });
+  }
+  return allIdiomsPromise;
+};
+
+// The puzzle CSV contains only an unquoted ID and idiom on each row.
+const GAMES = gameIdiomsCsv
+  .trim()
+  .split(/\r?\n/)
+  .slice(1)
+  .map((row) => {
+    const [id, idiom] = row.split(',');
+    return { id, idiom };
+  });
+const GAME_BY_ID = new Map(GAMES.map((game) => [game.id, game]));
+const GAME_BY_IDIOM = new Map(GAMES.map((game) => [game.idiom, game]));
 
 Howler.volume(JSON.parse(LS.getItem(`${KEY_PREFIX}volume`)) || 0.5);
 const keypressStandard = new Howl({
@@ -111,7 +129,7 @@ const exportGameData = () => {
         const isPrefixed = k.startsWith(KEY_PREFIX);
         if (!isPrefixed) return false;
         const gameID = k.slice(KEY_PREFIX.length);
-        return isPrefixed && GAMES.find((g) => g.id === gameID);
+        return isPrefixed && GAME_BY_ID.get(gameID);
       })
       .map(([k, v]) => {
         const id = k.slice(KEY_PREFIX.length);
@@ -217,7 +235,7 @@ const getIdiomsKeys = (idiom, prevPassedIdioms, prevKeys, depth = 0) => {
 
   // Something very wrong happened
   if (keys.size < MAX_KEYS || passedIdioms.size < MIN_IDIOMS) {
-    const gameID = GAMES.find((g) => g.idiom === idiom)?.id;
+    const gameID = GAME_BY_IDIOM.get(idiom)?.id;
     console.error(gameID, {
       possibleIdioms: passedIdioms.size,
       keySize: keys.size,
@@ -367,12 +385,15 @@ export function App() {
   }, [showModal]);
 
   const [currentGame, setCurrentGame] = useState(
-    GAMES.find((g) => g.id === location.hash.slice(1)) || getTodayGame(),
+    GAME_BY_ID.get(location.hash.slice(1)) || getTodayGame(),
   );
+  const currentGameRef = useRef(currentGame.id);
+  const submittingRef = useRef(false);
+  currentGameRef.current = currentGame.id;
   useEffect(() => {
     window.addEventListener('hashchange', () => {
       setCurrentGame(
-        GAMES.find((g) => g.id === location.hash.slice(1)) || getTodayGame(),
+        GAME_BY_ID.get(location.hash.slice(1)) || getTodayGame(),
       );
       setShowDashboard(false);
     });
@@ -424,44 +445,12 @@ export function App() {
 
   const [currentGameKeys, currentGameKeysPinyin] = useMemo(() => {
     const { keys } = getIdiomsKeys(currentGame.idiom);
-    const allPossibleIdioms = ALL_IDIOMS.filter((idiom) => {
-      // check if idiom contains 4 letters from keys
-      return idiom.split('').every((letter) => keys.has(letter));
-    });
-
-    // Pinyin mappings
     const keysPinyin = new Map();
-    allPossibleIdioms.forEach((idiom) => {
-      const idiomPinyin = pinyin(idiom, { type: 'array' });
-      idiomPinyin.forEach((pinyin, i) => {
-        if (keysPinyin.has(idiom[i])) {
-          keysPinyin.get(idiom[i]).add(pinyin);
-        } else {
-          keysPinyin.set(idiom[i], new Set([pinyin]));
-        }
-      });
-    });
-    keysPinyin.forEach((pinyinSet, letter) => {
-      pinyinSet.add(py(letter)); // Add its own individual-letter pinyin
+    keys.forEach((letter) => {
+      const readings = pinyin(letter, { type: 'array', multiple: true });
+      keysPinyin.set(letter, new Set([py(letter), ...readings]));
     });
 
-    // SPOILER inside console.log!
-    const possibleIdioms = allPossibleIdioms
-      .map((idiom) => {
-        return `${idiom} (${py(idiom)})`;
-      })
-      .sort((a, b) => a.localeCompare(b, 'zh'));
-    if (console.groupCollapsed) {
-      console.groupCollapsed(
-        `${possibleIdioms.length} Possible Idioms [${currentGame.id}] (${keys.size} keys):`,
-      );
-      console.log(`${possibleIdioms
-        .map((idiom, i) => `${i + 1}. ${idiom}`)
-        .join('\n')}
-
-🚨SPOILER🚨 Type 'HINTS' to see all hints. Type 'ANSWER' to see the answer.`);
-      console.groupEnd();
-    }
     window.ANSWER = `${currentGame.idiom} (${py(currentGame.idiom)})`;
 
     const sortedKeys = [...keys].sort((a, b) => a.localeCompare(b, 'zh'));
@@ -505,24 +494,34 @@ export function App() {
     });
   });
 
-  const handleEnter = () => {
-    if (gameState) return;
+  const handleEnter = async () => {
+    if (gameState || submittingRef.current) return;
     console.log('handleEnter');
     setShowError(false);
 
     const row = board[currentStep];
     if (!row) return;
+    const submittedGameID = currentGame.id;
     const currentIdiom = row.v.join('');
-    const valid = ALL_IDIOMS.includes(currentIdiom);
-    if (valid) {
-      row.s = true;
-      setBoard([...board]);
-    } else {
-      setTimeout(() => {
-        setShowError(true);
-      }, 10);
+    submittingRef.current = true;
+    try {
+      const allIdioms = await loadAllIdioms();
+      if (currentGameRef.current !== submittedGameID) return;
+      const valid = allIdioms.has(currentIdiom);
+      if (valid) {
+        row.s = true;
+        setBoard([...board]);
+      } else {
+        setTimeout(() => {
+          setShowError(true);
+        }, 10);
+      }
+      console.log({ currentIdiom, valid });
+    } catch (e) {
+      alert(t('ui.dictionaryLoadFailed'));
+    } finally {
+      submittingRef.current = false;
     }
-    console.log({ currentIdiom, valid });
   };
 
   const gameState = useMemo(() => {
@@ -764,7 +763,7 @@ export function App() {
       Object.keys(localStorage).forEach((key) => {
         if (!key.startsWith(KEY_PREFIX)) return;
         const gameID = key.slice(KEY_PREFIX.length);
-        if (!GAMES.find((g) => g.id === gameID)) return;
+        if (!GAME_BY_ID.get(gameID)) return;
         stats.played++;
         const game = JSON.parse(localStorage.getItem(key));
         if (game?.gameState === 'won') stats.won++;
@@ -1257,7 +1256,7 @@ export function App() {
                     id = new URL(id).hash.slice(1);
                   } catch (e) {}
                   if (id) {
-                    const game = GAMES.find((g) => g.id === id);
+                    const game = GAME_BY_ID.get(id);
                     if (game) {
                       location.hash = `#${game.id}`;
                       setShowModal(null);

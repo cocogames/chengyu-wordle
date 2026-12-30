@@ -127,6 +127,7 @@
     "copiedResults": "结果已复制到剪贴板",
     "copiedURL": "谜题链接已复制到剪贴板",
     "copyURL": "复制谜题链接",
+    "dictionaryLoadFailed": "词库加载失败，请检查网络连接后重试。",
     "countdownNow": "现在！",
     "countPlaying": "{{count}} 人正在玩",
     "easyEnableHardMode": "想要更大的挑战？可在“玩法与设置”中开启困难模式。",

@@ -20,7 +20,12 @@ export default defineConfig({
     legacy({
       targets: ['defaults', 'samsung >= 9', 'android >= 4', 'chrome >= 30'],
       additionalLegacyPolyfills: ['unfetch/polyfill/polyfill.mjs'],
-      modernPolyfills: true,
+      modernPolyfills: [
+        'es.array.from',
+        'es.array.find-index',
+        'es.number.to-precision',
+        'es.string.pad-start',
+      ],
     }),
   ],
   server: {
