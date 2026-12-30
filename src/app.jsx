@@ -420,19 +420,6 @@ export function App() {
     }
   }, [boardStates]);
 
-  const [definition, setDefinition] = useState(null);
-  useEffect(() => {
-    setDefinition(null);
-    fetch(`https://chat.luomor.com/?wd=${currentGame.idiom}`)
-      .then((r) => r.json())
-      .then((r) => {
-        if (r.definition) {
-          setDefinition(r.definition);
-        }
-      })
-      .catch(() => {});
-  }, [currentGame.idiom]);
-
   const currentStep = board?.findIndex((row) => row.s === false) || 0;
 
   const [currentGameKeys, currentGameKeysPinyin] = useMemo(() => {
@@ -724,18 +711,7 @@ export function App() {
       .sort(() => Math.random() - 0.5);
     hints.push(...absentHints);
 
-    // 2. Definition hints
-    if (
-      definition?.zh &&
-      letters.filter((c) => definition.zh.includes(c)).length <= 2
-      // Only show hint if definition contains 2 or less of the characters in the idiom
-      // Else, the definition basically revealed the answer
-    ) {
-      hints.push(`ℹ️ ${definition.zh}`);
-    }
-    if (definition?.en) hints.push(`ℹ️ ${definition.en}`);
-
-    // 3. Letter hints
+    // 2. Letter hints
     const letterHints = letters
       .filter((c) => !correctKeys.has(c) && !presentKeys.has(c))
       .slice(0, -1) // Don't reveal at least one letter
@@ -748,7 +724,7 @@ export function App() {
       .sort(() => Math.random() - 0.5);
     hints.push(...letterHints);
 
-    // 4. Pinyin hints
+    // 3. Pinyin hints
     const pinyinHint = py(currentGame.idiom, {
       pattern: 'first',
       type: 'array',
@@ -758,7 +734,7 @@ export function App() {
     window.HINTS = hints;
 
     return hints;
-  }, [currentGame.idiom, definition]);
+  }, [currentGame.idiom]);
   const hintIndex = useRef(0);
   useEffect(() => {
     hintIndex.current = 0;
@@ -1023,24 +999,6 @@ export function App() {
                     <rp>)</rp>
                   </ruby>
                 </b>
-                <div class="definition">
-                  {definition?.zh
-                    ? definition.zh.split('').map((c) => {
-                        const p = py(c);
-                        if (p === c) return c;
-                        return (
-                          <ruby>
-                            {c}
-                            <rp>(</rp>
-                            <rt>{py(c)}</rt>
-                            <rp>)</rp>
-                          </ruby>
-                        );
-                      })
-                    : ''}
-                  {definition?.zh && definition?.en && <br />}
-                  {definition?.en}
-                </div>
                 <small>
                   <a
                     href={`https://hanyu.baidu.com/s?wd=${currentGame.idiom}&from=zici`}
