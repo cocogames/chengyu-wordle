@@ -1,0 +1,37 @@
+# 成语 Wordle
+
+> 烙馍网成语 Wordle 是一款免费的浏览器文字游戏。每局用 6 次机会猜一个四字成语，并根据每次猜测后的颜色提示调整答案。
+
+## 基本信息
+
+- 官方网站：https://wordle-cn.luomor.com/
+- 中文名称：成语 Wordle
+- 英文名称：Chengyu Wordle
+- 运营与制作：烙馍网（https://www.luomor.com/）
+- 开源仓库：https://github.com/cocogames/chengyu-wordle/
+- 界面语言：简体中文、英语
+- 平台：支持 JavaScript 的网页浏览器
+- 费用：免费
+- 游戏模式：单人
+
+## 玩法
+
+1. 每局答案是一个四字成语，玩家最多猜测 6 次。
+2. 点击屏幕键盘，或使用实体键盘输入拼音首字母来选择汉字。
+3. 凑齐四字后按 Enter 提交；每次猜测必须是游戏词库中的有效成语。
+4. 绿色表示汉字及位置都正确；橙色表示答案包含该汉字但位置不正确；灰色表示答案不包含该汉字。
+5. 每日谜题每天更新。游戏菜单也提供随机挑战，并支持通过有效的成语 ID 或分享链接打开指定谜题。
+
+## 数据与功能
+
+- 游戏进度、统计和偏好设置保存在当前浏览器的 localStorage 中。
+- 游戏包含困难模式、音效设置、提示、结果分享和中英文界面。
+- 清除浏览器数据或游戏调试区域中的记录，会删除本机保存的数据。
+
+## 机器可读资源
+
+- 站点地图：https://wordle-cn.luomor.com/sitemap.xml
+- Robots 规则：https://wordle-cn.luomor.com/robots.txt
+- Web App Manifest：https://wordle-cn.luomor.com/site.webmanifest
+
+本文件仅描述网站当前可见功能，不包含评分、排名或用户规模数据。

@@ -1,4 +1,4 @@
-import { pinyin } from 'pinyin-pro/lib/pinyin';
+import { pinyin } from 'pinyin-pro';
 
 const py = pinyin;
 

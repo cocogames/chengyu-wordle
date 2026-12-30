@@ -39,13 +39,24 @@ i18n
   })
   .then((t) => {
     const updateLocale = () => {
-      document.documentElement.lang = i18n.resolvedLanguage;
-      document.title = document.querySelector(
-        'meta[property="og:title"]',
-      ).content = t('app.title');
-      document.querySelector('meta[name="description"]').content =
-        document.querySelector('meta[property="og:description"]').content =
-          t('app.description');
+      const isChinese = i18n.resolvedLanguage === 'zh';
+      const title = t('app.metaTitle');
+      const description = t('app.description');
+      const setMetaContent = (selector, content) => {
+        document.querySelector(selector)?.setAttribute('content', content);
+      };
+
+      document.documentElement.lang = isChinese ? 'zh-CN' : 'en';
+      document.title = title;
+      setMetaContent('meta[name="description"]', description);
+      setMetaContent('meta[property="og:title"]', title);
+      setMetaContent('meta[property="og:description"]', description);
+      setMetaContent(
+        'meta[property="og:locale"]',
+        isChinese ? 'zh_CN' : 'en_US',
+      );
+      setMetaContent('meta[name="twitter:title"]', title);
+      setMetaContent('meta[name="twitter:description"]', description);
     };
     i18n.on('languageChanged', updateLocale);
     updateLocale();

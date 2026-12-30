@@ -5,11 +5,12 @@
     "heading": "About"
   },
   "app": {
-    "description": "Wordle, for Chinese idioms - 成语 (chéngyǔ). Guess the idiom in 6 tries.",
+    "description": "Play Chengyu Wordle online: guess a four-character Chinese idiom in 6 tries using green, orange, and gray clues. Play the daily puzzle, a random game, or a puzzle selected by idiom ID.",
+    "metaTitle": "Chengyu Wordle | Guess a Chinese idiom in 6 tries",
     "title": "Chengyu Wordle"
   },
   "common": {
-    "choose": "Choose",
+    "choose": "Choose puzzle",
     "enter": "Enter",
     "image": "Image",
     "play": "Play",
@@ -18,17 +19,28 @@
     "tweet": "Tweet"
   },
   "dashboard": {
-    "heading": "Congratulations, you've made it! {{gamesCount}}+ games!",
-    "subheading": "Here you have access to ALL idiom games, including the ones you might have not played. Click on the box to play a specific idiom game.",
+    "heading": "Congratulations, you've played {{gamesCount}}+ games!",
+    "subheading": "Explore all idiom puzzles, including those you have not played yet. Select a square to open a specific puzzle.",
     "totalGamesPlayed": "Total games played: <0>{{gamesCountOverTotal}}</0>",
     "wonLost": "🟩 Won: <0>{{wonCount}}</0> · 🟧 Lost: <1>{{lostCount}}</1>"
   },
   "debugging": {
-    "clearDB": "Clear database",
-    "confirmClearDB": "Are you sure?",
-    "confirmResetGame": "Are you sure?",
+    "clearDB": "Clear game records",
+    "confirmClearDB": "Clear the game records saved in this browser?",
+    "confirmResetGame": "Reset the current puzzle?",
     "heading": "Debugging",
     "resetGame": "Reset current idiom game"
+  },
+  "faq": {
+    "a1": "Each game asks you to guess one four-character Chinese idiom in 6 tries. Select characters on the on-screen keyboard, or use a physical keyboard to type pinyin initials. Press Enter to submit a complete guess; every guess must be a valid idiom from the game's word list.",
+    "a2": "Green means the character and its position are correct. Orange means the answer contains the character in a different position. Gray means the answer does not contain the character.",
+    "a3": "The daily puzzle changes every day. You can also open the game menu to start a random puzzle, or enter a valid idiom ID or shared link to open a specific puzzle.",
+    "a4": "Game progress, statistics, and preferences are stored in this browser's localStorage. Clearing browser data or clearing records in the help panel's debugging section removes the data saved on this device.",
+    "heading": "Frequently asked questions",
+    "q1": "How do I play Chengyu Wordle?",
+    "q2": "What do green, orange, and gray mean?",
+    "q3": "Is there a new daily puzzle? Can I play other puzzles?",
+    "q4": "Where are my progress and statistics stored?"
   },
   "feedback": {
     "githubDiscussions": "<0>GitHub Discussions</0> (for developers)",
@@ -38,24 +50,35 @@
     "telegramGroup": "Telegram Group",
     "twitter": "@hunterlre on Twitter"
   },
+  "game": {
+    "attempt": "Guess {{number}} of 6",
+    "backspace": "Delete the previous character",
+    "board": "Idiom guessing board with 6 rows of 4 characters",
+    "closeDialog": "Close dialog",
+    "heading": "Chinese idiom guessing game",
+    "keyboard": "Chinese character keyboard",
+    "navigation": "Game navigation",
+    "openHelp": "Open instructions and settings",
+    "openMenu": "Open game menu"
+  },
   "glossary": {
     "baidu": "Baidu",
     "zdic": "ZDIC"
   },
   "hints": {
     "abbreviatedPinyin": "✨ Abbreviated pinyin: {{pinyinHint}}",
-    "absentLetter": "❌ The letter {{letter}} ({{pinyin}}) is NOT in the idiom.",
-    "presentLetter": "✅ The letter {{letter}} ({{pinyin}}) is in the idiom."
+    "absentLetter": "❌ The character {{letter}} ({{pinyin}}) is NOT in the idiom.",
+    "presentLetter": "✅ The character {{letter}} ({{pinyin}}) is in the idiom."
   },
   "howToPlay": {
     "heading": "How to play",
-    "how1": "Guess the idiom in 6 tries.",
-    "how2": "Each guess must be a valid 4-letter idiom. Hit the enter button to submit.",
-    "how3": "After each guess, the color of the tiles will change to show how close your guess was to the idiom.",
-    "how4": "A new idiom will be available every day.",
-    "spotAbsent": "Gray = not in any spot",
-    "spotCorrect": "Green = correct spot",
-    "spotPresent": "Yellow = wrong spot"
+    "how1": "Guess the four-character Chinese idiom in 6 tries.",
+    "how2": "Select characters on the on-screen keyboard, or use a physical keyboard to type pinyin initials. Every guess must be a valid four-character idiom from the game's word list. Press Enter to submit.",
+    "how3": "After each guess, the tile colors show how close your guess was to the answer.",
+    "how4": "The daily puzzle changes every day. You can also play a random puzzle or choose one by idiom ID.",
+    "spotAbsent": "Gray: the answer does not contain this character.",
+    "spotCorrect": "Green: the character and its position are correct.",
+    "spotPresent": "Orange: the answer contains this character in a different position."
   },
   "ui": {
     "avoidSpoilers": "Please don't share answers to avoid spoilers!",
@@ -67,11 +90,11 @@
     "easyEnableHardMode": "Too easy? Tap ⓘ to enable \"Hard mode 🔥\"!",
     "gamesPlayed": "📊 Games played: <0/>",
     "hardMode": "Hard mode 🔥",
-    "hint": "I'm stuck",
+    "hint": "I need a hint",
     "idiomId": "Idiom ID:",
     "nextIdiom": "Next Idiom: <0/>",
     "playTodayGame": "Play today's game!",
-    "promptIdiom": "Enter idiom ID/URL:",
+    "promptIdiom": "Enter idiom ID or shared URL:",
     "soundEffects": "Sound effects",
     "startPlay": "Let's play!"
   }

@@ -1,105 +1,144 @@
 <!DOCTYPE html>
-<html lang="en" class="notranslate" translate="no">
+<html lang="zh-CN" class="notranslate" translate="no">
   <head>
     <meta charset="UTF-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1.0, viewport-fit=cover"
     />
-    <title>Chengyu Wordle | 烙馍网成语 Wordle - Guess Chinese Idioms in 6 Tries</title>
+    <title>成语 Wordle｜每日猜四字成语，6 次挑战 - 烙馍网</title>
     <link rel="icon" type="image/svg+xml" href="./src/favicon.svg" />
     <link rel="icon" type="image/png" sizes="192x192" href="./public/icon-192.png" />
     <link rel="apple-touch-icon" href="./src/apple-touch-icon.png" />
     <meta name="google" content="notranslate" />
     <meta name="color-scheme" content="dark light" />
 
-    <!-- SEO Meta Tags -->
+    <!-- 搜索引擎与分享元信息 -->
     <meta
       name="description"
-      content="Chengyu Wordle - Wordle for Chinese idioms (成语). Guess the 4-character idiom in 6 tries. A fun word puzzle game to learn Chinese idioms. Play daily puzzles or choose any past puzzle."
+      content="免费在线玩成语 Wordle：用 6 次机会猜出四字成语，根据绿色、橙色和灰色提示调整答案。每天一题，也可随机挑战或通过成语 ID 游玩其他谜题。"
     />
+    <meta name="author" content="烙馍网" />
     <meta
-      name="keywords"
-      content="chengyu wordle, chinese idioms, 成语, wordle game, idiom game, chinese learning, 猜成语, word game, daily puzzle, 成语接龙"
+      name="robots"
+      content="index, follow, max-image-preview:large, max-snippet:-1"
     />
-    <meta name="author" content="Peter Zhang" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
     <link rel="canonical" href="https://wordle-cn.luomor.com/" />
 
-    <!-- Open Graph / Facebook -->
+    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://wordle-cn.luomor.com/" />
-    <meta property="og:title" content="Chengyu Wordle | 烙馍网成语 Wordle - Guess Chinese Idioms in 6 Tries" />
+    <meta property="og:title" content="成语 Wordle｜每日猜四字成语，6 次挑战" />
     <meta
       property="og:description"
-      content="Wordle for Chinese idioms (成语). Guess the 4-character idiom in 6 tries. Play daily puzzles or choose any past puzzle. A fun way to learn Chinese idioms!"
+      content="免费在线猜四字成语：6 次机会，根据绿色、橙色和灰色提示寻找答案。每天一题，也可随机挑战或游玩指定谜题。"
     />
     <meta property="og:image" content="https://i.imgur.com/HaFiQgi.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Chengyu Wordle game screenshot showing colorful tiles" />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:locale:alternate" content="zh_CN" />
-    <meta property="og:site_name" content="Chengyu Wordle" />
+    <meta property="og:image:alt" content="成语 Wordle 四字成语猜词游戏棋盘截图" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:site_name" content="烙馍网成语 Wordle" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://wordle-cn.luomor.com/" />
-    <meta name="twitter:title" content="Chengyu Wordle | 烙馍网成语 Wordle - Guess Chinese Idioms in 6 Tries" />
+    <meta name="twitter:title" content="成语 Wordle｜每日猜四字成语，6 次挑战" />
     <meta
       name="twitter:description"
-      content="Wordle for Chinese idioms (成语). Guess the 4-character idiom in 6 tries. A fun word puzzle game!"
+      content="用 6 次机会猜出四字成语，根据颜色提示寻找答案。支持每日谜题、随机挑战和指定成语谜题。"
     />
     <meta name="twitter:image" content="https://i.imgur.com/HaFiQgi.jpg" />
-    <meta name="twitter:image:alt" content="Chengyu Wordle game screenshot" />
+    <meta name="twitter:image:alt" content="成语 Wordle 四字成语猜词游戏棋盘截图" />
 
-    <!-- Alternate language versions -->
-    <link
-      rel="alternate"
-      hreflang="en"
-      href="https://wordle-cn.luomor.com/?lng=en"
-    />
-    <link
-      rel="alternate"
-      hreflang="zh-CN"
-      href="https://wordle-cn.luomor.com/?lng=zh-CN"
-    />
+    <!-- 可切换的中英文界面 -->
+    <link rel="alternate" hreflang="zh-CN" href="https://wordle-cn.luomor.com/?lng=zh-CN" />
+    <link rel="alternate" hreflang="en" href="https://wordle-cn.luomor.com/?lng=en" />
     <link rel="alternate" hreflang="x-default" href="https://wordle-cn.luomor.com/" />
 
     <!-- PWA / Web App -->
-    <meta name="theme-color" content="green" />
+    <meta name="theme-color" content="#6750c9" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <meta name="apple-mobile-web-app-title" content="Chengyu Wordle" />
+    <meta name="apple-mobile-web-app-title" content="成语 Wordle" />
     <link rel="manifest" href="./site.webmanifest" />
 
-    <!-- Structured Data (JSON-LD) -->
+    <!-- 与页面可见玩法和常见问题一致的结构化数据 -->
     <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "WebApplication",
-      "name": "Chengyu Wordle",
-      "alternateName": "烙馍网成语 Wordle",
-      "url": "https://wordle-cn.luomor.com/",
-      "description": "Wordle for Chinese idioms (成语). Guess the 4-character idiom in 6 tries.",
-      "applicationCategory": "Game",
-      "operatingSystem": "Any",
-      "browserRequirements": "Requires JavaScript",
-      "offers": {
-        "@type": "Offer",
-        "price": "0",
-        "priceCurrency": "USD"
-      },
-      "author": {
-        "@type": "Person",
-        "name": "Peter Zhang",
-        "url": "https://luomor.com"
-      },
-      "inLanguage": ["en", "zh-CN"],
-      "screenshot": "https://i.imgur.com/HaFiQgi.jpg",
-      "keywords": "chengyu, wordle, chinese idioms, 成语, word game, puzzle"
-    }
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "VideoGame",
+            "@id": "https://wordle-cn.luomor.com/#game",
+            "name": "成语 Wordle",
+            "alternateName": ["Chengyu Wordle", "烙馍网成语 Wordle"],
+            "url": "https://wordle-cn.luomor.com/",
+            "description": "免费在线玩成语 Wordle：用 6 次机会猜出四字成语，根据绿色、橙色和灰色提示调整答案。每天一题，也可随机挑战或通过成语 ID 游玩其他谜题。",
+            "inLanguage": ["zh-CN", "en"],
+            "genre": ["文字游戏", "益智游戏"],
+            "gamePlatform": "Web Browser",
+            "applicationCategory": "Game",
+            "operatingSystem": "Any",
+            "browserRequirements": "Requires JavaScript",
+            "playMode": "SinglePlayer",
+            "isAccessibleForFree": true,
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            },
+            "author": {
+              "@type": "Organization",
+              "name": "烙馍网",
+              "url": "https://www.luomor.com/"
+            },
+            "screenshot": "https://i.imgur.com/HaFiQgi.jpg",
+            "sameAs": "https://github.com/cocogames/chengyu-wordle/"
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://wordle-cn.luomor.com/#faq",
+            "inLanguage": "zh-CN",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "成语 Wordle 怎么玩？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "每局要猜一个四字成语，共有 6 次机会。点击屏幕键盘，或使用实体键盘输入拼音首字母来选择汉字，凑齐四字后按 Enter 提交；每次猜测都必须是词库中的有效成语。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "绿色、橙色和灰色分别代表什么？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "绿色表示汉字及位置都正确，橙色表示答案包含该汉字但位置不正确，灰色表示答案不包含该汉字。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "每天可以玩新谜题吗？还能挑战往期题目吗？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "每日谜题每天更新。打开游戏菜单后，可以随机挑战其他谜题，也可以输入有效的成语 ID 或分享链接，打开指定题目。"
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "游戏进度和统计保存在哪里？",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "游戏进度、统计和偏好设置保存在当前浏览器的 localStorage 中。清除浏览器数据，或在帮助面板的调试区域清除记录，会删除本机保存的数据。"
+                }
+              }
+            ]
+          }
+        ]
+      }
     </script>
     <script src="https://games.luomor.com/wordle/bugsnag.min.js"></script>
     <script>

@@ -2,7 +2,7 @@ import 'core-js/es/array/find-index';
 import 'core-js/es/array/from';
 
 import { Howl, Howler } from 'howler';
-import { pinyin } from 'pinyin-pro/lib/pinyin';
+import { pinyin } from 'pinyin-pro';
 import {
   useCallback,
   useEffect,
@@ -277,7 +277,7 @@ const IdiomsDashboard = () => {
 
   return (
     <>
-      <h2>
+      <h2 id="dashboard-title">
         {t('dashboard.heading', {
           gamesCount: MAX_GAMES_BEFORE_SHOW_DASHBOARD,
         })}
@@ -334,6 +334,37 @@ export function App() {
   const [skipFirstTime, setSkipFirstTime] = useState(
     LS.getItem(`${KEY_PREFIX}skipFirstTime`) || false,
   );
+  const infoModalOpen = showInfoModal || !skipFirstTime;
+  const infoDialogRef = useRef(null);
+  const infoTriggerRef = useRef(null);
+  const gameDialogRef = useRef(null);
+  const gameTriggerRef = useRef(null);
+  const wasInfoModalOpen = useRef(false);
+  const wasGameModalOpen = useRef(false);
+
+  useEffect(() => {
+    if (infoModalOpen) {
+      wasInfoModalOpen.current = true;
+      infoDialogRef.current
+        ?.querySelector('.content')
+        ?.focus({ preventScroll: true });
+    } else if (wasInfoModalOpen.current) {
+      wasInfoModalOpen.current = false;
+      infoTriggerRef.current?.focus({ preventScroll: true });
+    }
+  }, [infoModalOpen]);
+
+  useEffect(() => {
+    if (showModal) {
+      wasGameModalOpen.current = true;
+      gameDialogRef.current
+        ?.querySelector('.content')
+        ?.focus({ preventScroll: true });
+    } else if (wasGameModalOpen.current) {
+      wasGameModalOpen.current = false;
+      gameTriggerRef.current?.focus({ preventScroll: true });
+    }
+  }, [showModal]);
 
   const [currentGame, setCurrentGame] = useState(
     GAMES.find((g) => g.id === location.hash.slice(1)) || getTodayGame(),
@@ -392,9 +423,7 @@ export function App() {
   const [definition, setDefinition] = useState(null);
   useEffect(() => {
     setDefinition(null);
-    fetch(
-      `https://chat.luomor.com/?wd=${currentGame.idiom}`,
-    )
+    fetch(`https://chat.luomor.com/?wd=${currentGame.idiom}`)
       .then((r) => r.json())
       .then((r) => {
         if (r.definition) {
@@ -804,21 +833,31 @@ export function App() {
   return (
     <>
       <header>
-        <div class="inner">
+        <nav class="inner" aria-label={t('game.navigation')}>
           <button
+            ref={infoTriggerRef}
             type="button"
+            aria-label={t('game.openHelp')}
+            aria-controls="info-modal"
+            aria-expanded={infoModalOpen}
+            aria-haspopup="dialog"
             onClick={() => {
               setShowInfoModal(true);
             }}
           >
-            <InfoIcon width="16" height="16" />
+            <InfoIcon width="16" height="16" aria-hidden="true" />
           </button>
-          <span>
+          <div class="brand">
             <h1>{t('app.title')}</h1>
             <CurrentPlaying />
-          </span>
+          </div>
           <button
+            ref={gameTriggerRef}
             type="button"
+            aria-label={gameState ? t('common.play') : t('game.openMenu')}
+            aria-controls="modal"
+            aria-expanded={!!showModal}
+            aria-haspopup="dialog"
             onClick={() => {
               setShowModal(gameState || 'play');
             }}
@@ -826,104 +865,125 @@ export function App() {
             {gameState ? (
               t('common.play')
             ) : (
-              <KebabIcon width="16" height="16" />
+              <KebabIcon width="16" height="16" aria-hidden="true" />
             )}
           </button>
-        </div>
+        </nav>
       </header>
-      <div id="board" class={`${gameState} ${HARD_MODE ? 'hard-mode' : ''}`}>
-        {board.map((row, index) => {
-          const pinyins = pinyin(row.v.join(''), { type: 'array' });
-          return (
-            <div
-              className={`row ${
-                currentStep === index && showError ? 'error' : ''
-              } ${currentStep === index ? 'current' : ''} ${boardStates[
-                index
-              ].join('')}`}
-              key={index}
-            >
-              {row.v.map((letter, i) => (
-                <Tile
-                  key={i}
-                  letter={letter}
-                  pinyin={pinyins[i]}
-                  state={boardStates[index][i]}
-                />
+      <main id="game-main" aria-labelledby="game-heading">
+        <h2 id="game-heading" class="sr-only">
+          {t('game.heading')}
+        </h2>
+        <section
+          id="board"
+          aria-label={t('game.board')}
+          class={`${gameState} ${HARD_MODE ? 'hard-mode' : ''}`}
+        >
+          {board.map((row, index) => {
+            const pinyins = pinyin(row.v.join(''), { type: 'array' });
+            return (
+              <div
+                role="group"
+                aria-label={t('game.attempt', { number: index + 1 })}
+                className={`row ${
+                  currentStep === index && showError ? 'error' : ''
+                } ${currentStep === index ? 'current' : ''} ${boardStates[
+                  index
+                ].join('')}`}
+                key={index}
+              >
+                {row.v.map((letter, i) => (
+                  <Tile
+                    key={i}
+                    letter={letter}
+                    pinyin={pinyins[i]}
+                    state={boardStates[index][i]}
+                  />
+                ))}
+              </div>
+            );
+          })}
+        </section>
+        <section
+          id="keyboard"
+          aria-label={t('game.keyboard')}
+          class={`${gameState} ${HARD_MODE ? 'hard-mode' : ''}`}
+        >
+          <div class="inner">
+            <div class="keys">
+              {currentGameKeys.map((key, i) => (
+                <button
+                  class={`${correctKeys.has(key) ? '🟩' : ''} ${
+                    presentKeys.has(key) ? '🟧' : ''
+                  } ${absentKeys.has(key) ? '⬜' : ''}`}
+                  type="button"
+                  onPointerDown={() => {
+                    keypressStandard.play();
+                  }}
+                  onClick={() => {
+                    handleLetter(key);
+                  }}
+                >
+                  <ruby>
+                    {key}
+                    <rp>(</rp>
+                    <rt>
+                      {currentGameKeysPinyin.has(key)
+                        ? [...currentGameKeysPinyin.get(key)]
+                            .sort((a, b) => a.localeCompare(b, 'zh'))
+                            .join(' ⸱ ')
+                        : py(key)}
+                    </rt>
+                    <rp>)</rp>
+                  </ruby>
+                </button>
               ))}
             </div>
-          );
-        })}
-      </div>
-      <div id="keyboard" class={`${gameState} ${HARD_MODE ? 'hard-mode' : ''}`}>
-        <div class="inner">
-          <div class="keys">
-            {currentGameKeys.map((key, i) => (
+            <div class="row">
               <button
-                class={`${correctKeys.has(key) ? '🟩' : ''} ${
-                  presentKeys.has(key) ? '🟧' : ''
-                } ${absentKeys.has(key) ? '⬜' : ''}`}
                 type="button"
-                tabIndex={-1}
                 onPointerDown={() => {
-                  keypressStandard.play();
+                  keypressReturn.play();
                 }}
                 onClick={() => {
-                  handleLetter(key);
+                  handleEnter();
                 }}
               >
-                <ruby>
-                  {key}
-                  <rp>(</rp>
-                  <rt>
-                    {currentGameKeysPinyin.has(key)
-                      ? [...currentGameKeysPinyin.get(key)]
-                          .sort((a, b) => a.localeCompare(b, 'zh'))
-                          .join(' ⸱ ')
-                      : py(key)}
-                  </rt>
-                  <rp>)</rp>
-                </ruby>
+                {t('common.enter')}
               </button>
-            ))}
-          </div>
-          <div class="row">
-            <button
-              type="button"
-              onPointerDown={() => {
-                keypressReturn.play();
-              }}
-              onClick={() => {
-                handleEnter();
-              }}
-              tabIndex={-1}
-            >
-              {t('common.enter')}
-            </button>
-            {HARD_MODE ? (
-              <b class="hard">{t('ui.hardMode')}</b>
-            ) : (
-              <button type="button" class="stuck" onClick={showHint}>
-                {t('ui.hint')}
+              {HARD_MODE ? (
+                <b class="hard">{t('ui.hardMode')}</b>
+              ) : (
+                <button type="button" class="stuck" onClick={showHint}>
+                  {t('ui.hint')}
+                </button>
+              )}
+              <button
+                type="button"
+                aria-label={t('game.backspace')}
+                onPointerDown={() => {
+                  keypressDelete.play();
+                }}
+                onClick={() => {
+                  handleBackspace();
+                }}
+              >
+                <BackspaceIcon width="24" height="24" aria-hidden="true" />
               </button>
-            )}
-            <button
-              type="button"
-              onPointerDown={() => {
-                keypressDelete.play();
-              }}
-              onClick={() => {
-                handleBackspace();
-              }}
-              tabIndex={-1}
-            >
-              <BackspaceIcon width="24" height="24" />
-            </button>
+            </div>
           </div>
-        </div>
-      </div>
+        </section>
+      </main>
       <div
+        ref={gameDialogRef}
         id="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!showModal}
+        aria-labelledby="game-dialog-title"
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && showModal) setShowModal(null);
+        }}
         class={showModal ? 'appear' : ''}
         onClick={(e) => {
           if (e.target === e.currentTarget) setShowModal(null);
@@ -933,12 +993,13 @@ export function App() {
           height="24"
           width="24"
           class="close"
+          label={t('game.closeDialog')}
           onClick={() => {
             setShowModal(null);
           }}
         />
-        <div class="content">
-          <h2>
+        <div class="content" tabIndex={-1}>
+          <h2 id="game-dialog-title">
             {showModal === 'won'
               ? '🎉🎉🎉'
               : showModal === 'lost'
@@ -1136,20 +1197,29 @@ export function App() {
         </div>
       </div>
       <div
+        ref={infoDialogRef}
         id="info-modal"
-        class={showInfoModal || !skipFirstTime ? 'appear' : ''}
+        role="dialog"
+        aria-modal="true"
+        aria-hidden={!infoModalOpen}
+        aria-labelledby="info-dialog-title"
+        class={infoModalOpen ? 'appear' : ''}
+        onKeyDown={(e) => {
+          if (e.key === 'Escape' && skipFirstTime) setShowInfoModal(false);
+        }}
       >
         {skipFirstTime && (
           <CloseIcon
             height="32"
             width="32"
             class="close"
+            label={t('game.closeDialog')}
             onClick={() => {
               setShowInfoModal(false);
             }}
           />
         )}
-        <div class="content">
+        <div class="content" tabIndex={-1}>
           {prefersColorSchemeSupported && (
             <p class="color-scheme-selector">
               <button
@@ -1244,7 +1314,7 @@ export function App() {
               </div>
             </div>
           )}
-          <h2>{t('howToPlay.heading')}</h2>
+          <h2 id="info-dialog-title">{t('howToPlay.heading')}</h2>
           <p>{t('howToPlay.how1')}</p>
           <p>{t('howToPlay.how2')}</p>
           <p>{t('howToPlay.how3')}</p>
@@ -1267,6 +1337,15 @@ export function App() {
           </div>
           <p>{t('howToPlay.spotAbsent')}</p>
           <p>{t('howToPlay.how4')}</p>
+          <section id="faq" class="faq" aria-labelledby="faq-heading">
+            <h2 id="faq-heading">{t('faq.heading')}</h2>
+            {[1, 2, 3, 4].map((number) => (
+              <article class="faq-item" key={number}>
+                <h3>{t(`faq.q${number}`)}</h3>
+                <p>{t(`faq.a${number}`)}</p>
+              </article>
+            ))}
+          </section>
           {skipFirstTime ? (
             <>
               <h2>{t('about.heading')}</h2>
@@ -1452,11 +1531,17 @@ export function App() {
         </div>
       </div>
       {showDashboard && (
-        <div id="dashboard-modal">
+        <div
+          id="dashboard-modal"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="dashboard-title"
+        >
           <CloseIcon
             height="24"
             width="24"
             class="close"
+            label={t('game.closeDialog')}
             onClick={() => {
               setShowDashboard(false);
             }}

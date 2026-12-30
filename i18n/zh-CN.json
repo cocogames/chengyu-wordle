@@ -1,78 +1,101 @@
 {
   "about": {
     "about1": "由 <1>烙馍网</1> <0>建造</0>。 <2>Wordle</2> © The New York Times Company。",
-    "about2": "享受游戏吗？ <0>请我喝杯咖啡！</0> ",
+    "about2": "喜欢这个游戏吗？<0>请我喝杯咖啡！</0>",
     "heading": "关于"
   },
   "app": {
-    "description": "Wordle，用于汉语成语——成语（chéngyǔ）。在 6 次尝试中猜出成语。",
-    "title": "成语Wordle"
+    "description": "免费在线玩成语 Wordle：用 6 次机会猜出四字成语，根据绿色、橙色和灰色提示调整答案。每天一题，也可随机挑战或通过成语 ID 游玩其他谜题。",
+    "metaTitle": "成语 Wordle｜每日猜四字成语，6 次挑战",
+    "title": "成语 Wordle"
   },
   "common": {
-    "choose": "选择",
+    "choose": "选择谜题",
     "enter": "Enter",
     "image": "图片",
     "play": "玩",
-    "random": "随机的",
+    "random": "随机挑战",
     "share": "分享",
-    "tweet": "鸣叫"
+    "tweet": "分享到 Twitter"
   },
   "dashboard": {
-    "heading": "恭喜你，你成功了！ {{gamesCount}}+游戏！",
-    "subheading": "在这里，您可以访问所有成语游戏，包括您可能没有玩过的游戏。 单击该框以玩特定的成语游戏。",
+    "heading": "恭喜你，已完成 {{gamesCount}}+ 局游戏！",
+    "subheading": "在这里可以访问所有成语谜题，包括尚未玩过的题目。点击方格即可开始指定谜题。",
     "totalGamesPlayed": "已玩游戏总数：<0>{{gamesCountOverTotal}}</0>",
     "wonLost": "🟩 获胜：<0>{{wonCount}}</0> · 🟧 失败：<1>{{lostCount}}</1>"
   },
   "debugging": {
-    "clearDB": "清除数据库",
-    "confirmClearDB": "你确定吗？",
-    "confirmResetGame": "你确定吗？",
+    "clearDB": "清除游戏记录",
+    "confirmClearDB": "确定要清除本机保存的游戏记录吗？",
+    "confirmResetGame": "确定要重置当前谜题吗？",
     "heading": "调试",
-    "resetGame": "重置当前的成语游戏"
+    "resetGame": "重置当前成语谜题"
+  },
+  "faq": {
+    "a1": "每局要猜一个四字成语，共有 6 次机会。点击屏幕键盘，或使用实体键盘输入拼音首字母来选择汉字，凑齐四字后按 Enter 提交；每次猜测都必须是词库中的有效成语。",
+    "a2": "绿色表示汉字及位置都正确，橙色表示答案包含该汉字但位置不正确，灰色表示答案不包含该汉字。",
+    "a3": "每日谜题每天更新。打开游戏菜单后，可以随机挑战其他谜题，也可以输入有效的成语 ID 或分享链接，打开指定题目。",
+    "a4": "游戏进度、统计和偏好设置保存在当前浏览器的 localStorage 中。清除浏览器数据，或在帮助面板的调试区域清除记录，会删除本机保存的数据。",
+    "heading": "常见问题",
+    "q1": "成语 Wordle 怎么玩？",
+    "q2": "绿色、橙色和灰色分别代表什么？",
+    "q3": "每天可以玩新谜题吗？还能挑战往期题目吗？",
+    "q4": "游戏进度和统计保存在哪里？"
   },
   "feedback": {
-    "githubDiscussions": "<0>GitHub 讨论</0>（针对开发者）",
-    "githubIssues": "<0>GitHub 问题</0>（针对错误）",
-    "heading": "回馈",
-    "telegram": "电报上的 @yiluxiangbeigp",
-    "telegramGroup": "电报群",
-    "twitter": "推特上的 @hunterlre"
+    "githubDiscussions": "<0>GitHub 讨论</0>（开发者交流）",
+    "githubIssues": "<0>GitHub Issues</0>（报告错误）",
+    "heading": "反馈",
+    "telegram": "Telegram：@yiluxiangbeigp",
+    "telegramGroup": "Telegram 群组",
+    "twitter": "Twitter：@hunterlre"
+  },
+  "game": {
+    "attempt": "第 {{number}} 次猜测",
+    "backspace": "删除上一个汉字",
+    "board": "成语猜测棋盘，共 6 行，每行 4 个字",
+    "closeDialog": "关闭对话框",
+    "heading": "成语猜词游戏",
+    "keyboard": "汉字键盘",
+    "navigation": "游戏导航",
+    "openHelp": "打开玩法说明与设置",
+    "openMenu": "打开游戏菜单"
   },
   "glossary": {
-    "baidu": "百度",
+    "baidu": "百度汉语",
     "zdic": "汉典"
   },
   "hints": {
-    "abbreviatedPinyin": "✨ 缩写拼音：{{pinyinHint}}",
-    "absentLetter": "❌ 成语中没有字母 {{letter}} ({{pinyin}})。",
-    "presentLetter": "✅ 字母 {{letter}} ({{pinyin}}) 在成语中。"
+    "abbreviatedPinyin": "✨ 拼音首字母：{{pinyinHint}}",
+    "absentLetter": "❌ 答案不包含汉字 {{letter}}（{{pinyin}}）。",
+    "presentLetter": "✅ 答案包含汉字 {{letter}}（{{pinyin}}）。"
   },
   "howToPlay": {
-    "heading": "怎么玩",
-    "how1": "在 6 次尝试中猜出成语。",
-    "how2": "每个猜测都必须是有效的 4 字母习语。点击回车按钮提交。",
-    "how3": "每次猜测后，图块的颜色会发生变化，以显示您的猜测与成语的接近程度。",
-    "how4": "每天都会有一个新的成语出现。",
-    "spotAbsent": "灰色 = 不在任何地方",
-    "spotCorrect": "绿色 = 正确位置",
-    "spotPresent": "黄色 = 错误的位置"
+    "heading": "玩法说明",
+    "how1": "在 6 次尝试内猜出一个四字成语。",
+    "how2": "点击屏幕键盘，或使用实体键盘输入拼音首字母来选择汉字。每次猜测必须是词库中的有效四字成语，按 Enter 提交。",
+    "how3": "提交后，格子颜色会提示你的猜测与答案的接近程度。",
+    "how4": "每日谜题每天更新，也可以随机挑战或通过成语 ID 游玩其他谜题。",
+    "spotAbsent": "灰色：答案不包含这个汉字。",
+    "spotCorrect": "绿色：汉字和位置都正确。",
+    "spotPresent": "橙色：答案包含这个汉字，但位置不正确。"
   },
   "ui": {
-    "avoidSpoilers": "请勿分享答案以免剧透！",
-    "confirmRandom": "您确定要开始新的随机游戏吗？",
-    "copiedResults": "将结果复制到剪贴板",
-    "copiedURL": "将 URL 复制到剪贴板",
+    "avoidSpoilers": "分享结果时请勿透露答案，以免剧透！",
+    "confirmRandom": "确定要开始新的随机谜题吗？",
+    "copiedResults": "结果已复制到剪贴板",
+    "copiedURL": "链接已复制到剪贴板",
     "countdownNow": "现在！",
-    "countPlaying": "{{count}}在玩",
-    "easyEnableHardMode": "太容易了？ 点击ⓘ启用“困难模式🔥”！ ",
+    "countPlaying": "{{count}} 人正在玩",
+    "easyEnableHardMode": "觉得太容易？点击 ⓘ 开启“困难模式 🔥”！",
     "gamesPlayed": "📊 玩过的游戏：<0/>",
     "hardMode": "困难模式 🔥",
-    "hint": "我被困住了",
-    "idiomId": "成语ID:",
+    "hint": "需要提示",
+    "idiomId": "成语 ID：",
     "nextIdiom": "下一个成语：<0/>",
-    "playTodayGame": "玩今天的游戏！",
-    "promptIdiom": "输入成语 ID/URL：",
-    "soundEffects": "声音特效",
-    "startPlay": "让我们玩！"
+    "playTodayGame": "玩今日谜题",
+    "promptIdiom": "输入成语 ID 或分享链接：",
+    "soundEffects": "音效",
+    "startPlay": "开始游戏"
   }
 }

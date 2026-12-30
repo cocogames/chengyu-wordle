@@ -1,10 +1,12 @@
 {
-  "name": "Chengyu Wordle",
-  "short_name": "Chengyu Wordle",
-  "description": " Wordle, for Chinese idioms - 成语 (chéngyǔ)",
-  "background_color": "green",
-  "theme_color": "green",
+  "name": "烙馍网成语 Wordle",
+  "short_name": "成语 Wordle",
+  "description": "用 6 次机会猜出四字成语。支持每日谜题、随机挑战和指定成语谜题。",
+  "lang": "zh-CN",
+  "background_color": "#f7f5fb",
+  "theme_color": "#6750c9",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "icons": [
     {
@@ -13,5 +15,5 @@
       "type": "image/png"
     }
   ],
-  "categories": ["chengyu", "chinese", "idiom", "wordle", "game"]
+  "categories": ["games", "education", "entertainment"]
 }
